@@ -96,6 +96,10 @@ npm run build
 
 欢迎提交账单格式适配和测试。请使用合成数据复现问题，**不要在 Issue、PR 或附件中提交真实商户账单、个人信息或接口密钥**。[贡献说明](CONTRIBUTING.md)
 
+## 更多有钱收开源工具
+
+[有钱收分账计算器](https://github.com/liuhuanxi-oss/yqspay-split-calculator)：试算平台佣金、供应商货款、手续费承担与尾差，支持 JSON / CSV 导出。[在线试算](https://liuhuanxi-oss.github.io/yqspay-split-calculator/)。
+
 ## 与有钱收服务的关系
 
 工具可完全独立使用。需要多渠道统一收款、智能分账或门店数字化时，可访问[有钱收官网](https://www.yqspay.com)。本项目不会代为开通支付通道或发起资金操作。
