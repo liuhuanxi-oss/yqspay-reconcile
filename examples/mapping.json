@@ -1,0 +1,4 @@
+{
+  "business": { "id": "order_id", "amount": "amount", "channel": "channel", "store": "store", "type": "record_type" },
+  "payment": { "id": "order_id", "amount": "amount", "channel": "channel", "store": "store", "type": "record_type" }
+}

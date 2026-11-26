@@ -1,0 +1,44 @@
+{
+  "name": "yqspay-reconcile",
+  "version": "0.1.0",
+  "description": "有钱收免费开源支付对账助手 / Local-first payment reconciliation by YQSPay",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "yqspay-reconcile": "./bin/reconcile.mjs"
+  },
+  "exports": "./src/core.js",
+  "files": [
+    "src/core.js",
+    "bin",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test:browser": "node scripts/browser-smoke.mjs"
+  },
+  "keywords": [
+    "有钱收",
+    "yqspay",
+    "payment",
+    "reconciliation",
+    "csv",
+    "对账"
+  ],
+  "homepage": "https://www.yqspay.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liuhuanxi-oss/yqspay-reconcile.git"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

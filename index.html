@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>有钱收对账助手 · 免费开源支付账单核对工具</title>
+  <meta name="description" content="有钱收 YQSPay 免费开源对账助手，本地比较业务订单与支付账单，识别漏单、重复记录及金额差异，支持 CSV 字段映射与差异报告导出。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="./src/style.css"><script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="https://www.yqspay.com" target="_blank" rel="noopener noreferrer">有钱收 <span>YQSPay / 开源工具</span></a><nav aria-label="相关链接"><a href="https://github.com/liuhuanxi-oss/yqspay-reconcile" target="_blank" rel="noopener noreferrer">GitHub 源码</a><a href="https://www.yqspay.com/aggregate-payment" target="_blank" rel="noopener noreferrer">了解统一收款</a></nav></header>
+  <main>
+    <section class="intro"><div><h1>让每笔差异，<br>都有据可查。</h1><p>有钱收对账助手，将业务订单与支付账单逐笔核对。<br>免费开源，无需登录，账单仅在当前浏览器处理。</p></div><div class="intro-action"><button id="demo" class="secondary">用演示账单体验</button><p>含漏单、金额差异与重复记录的虚构样例</p></div></section>
+    <div class="workspace">
+      <aside aria-label="导入和匹配设置"><h2>导入账单</h2><p class="hint">CSV 首行为表头，金额单位为元。每份最多 10 MB / 50,000 条记录。</p>
+        <label class="encoding">账单编码<select id="encoding"><option value="utf-8">UTF-8（默认）</option><option value="gb18030">GB18030 / GBK</option></select></label>
+        <section class="source" id="business-panel"><h3>业务订单</h3><label class="file-label">选择业务 CSV<input type="file" id="business-file" accept=".csv,text/csv"></label><p id="business-info" class="hint">尚未导入</p><div id="business-mapping" class="mapping"></div></section>
+        <section class="source" id="payment-panel"><h3>支付账单</h3><label class="file-label">选择支付 CSV<input type="file" id="payment-file" accept=".csv,text/csv"></label><p id="payment-info" class="hint">尚未导入</p><div id="payment-mapping" class="mapping"></div></section>
+        <button id="run" disabled>开始核对</button><p class="hint">订单号按文本精确匹配；渠道、门店、记录类型若参与匹配，须在两侧同时设置。仅比较已选时间范围、相同业务口径的数据。</p>
+        <details><summary>下载模板与使用说明</summary><p><a href="./examples/business.csv" download>业务订单模板</a> / <a href="./examples/payment.csv" download>支付账单模板</a></p><p>先筛选成功交易。退款须单独标识且逐条对应；多次退款请使用可关联的唯一退款编号。手续费、净结算额不能与订单原金额直接比较。请勿将工具结果视为到账证明。</p></details>
+      </aside>
+      <section class="report" aria-label="对账结果"><div class="report-heading"><div><h2>核对结果</h2><p id="report-info" class="hint">导入两份账单，或先体验演示数据。</p></div><button id="export" class="secondary" disabled>导出差异 CSV</button></div>
+        <p id="message" role="status" aria-live="polite"></p>
+        <div id="stats" class="stats"></div>
+        <div class="toolbar"><label>查看结果<select id="filter" disabled><option value="differences">仅差异</option><option value="all">全部记录</option><option value="amount_mismatch">金额差异</option><option value="duplicate">重复待核查</option><option value="business_only">仅业务侧</option><option value="payment_only">仅支付侧</option><option value="matched">一致</option></select></label><p>差额 = 业务金额 − 支付金额</p></div>
+        <div class="table-wrap"><table><caption class="sr-only">业务订单与支付账单匹配明细</caption><thead><tr><th>订单 / 匹配维度</th><th>核对结果</th><th class="number">业务金额</th><th class="number">支付金额</th><th class="number">差额（元）</th><th>记录序号</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">两份账单，一张清楚的差异表。<small>支持字段映射、组合键匹配、重复记录识别与报告导出。</small></td></tr></tbody></table></div>
+        <div class="pagination"><button id="previous" class="secondary" disabled>上一页</button><span id="page-info">每页 50 条</span><button id="next" class="secondary" disabled>下一页</button></div>
+        <p class="report-note">重复记录整组标记为待核查，不自动合并或抵消。记录序号从表头后的第 2 条开始，带换行的字段仍计为一条记录。</p>
+      </section>
+    </div>
+    <section class="service"><div><h2>从手动核对，到多渠道统一对账</h2><p>需要接入聚合收单、自动对账或多门店经营系统？了解有钱收的支付解决方案。</p></div><a href="https://www.yqspay.com/aggregate-payment?utm_source=yqspay-reconcile&amp;utm_medium=open-source&amp;utm_campaign=reconciliation" target="_blank" rel="noopener noreferrer">了解有钱收</a></section>
+  </main><footer><span>有钱收对账助手 v0.1.0 · MIT 开源</span><span>本工具提供数据核对辅助，不发起支付或资金结算。</span></footer>
+</body></html>

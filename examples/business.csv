@@ -1,0 +1,7 @@
+order_id,amount,channel,store,record_type
+DEMO-001,100.00,wechat,store-a,payment
+DEMO-002,88.00,alipay,store-a,payment
+DEMO-003,35.50,wechat,store-a,payment
+DEMO-005,60.00,wechat,store-a,payment
+DEMO-005,60.00,wechat,store-a,payment
+DEMO-006,-20.00,wechat,store-a,refund
