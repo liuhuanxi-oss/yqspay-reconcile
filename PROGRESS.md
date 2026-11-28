@@ -25,3 +25,11 @@ Independent peer review and branch integration remain pending. QR and split migr
 ## Follow-up review: build output closure
 
 Review found that incremental builds could retain files removed from the manifest. The build now verifies the resolved output is exactly the project `dist` directory before deleting that generated directory. A regression seeds an obsolete JS file and a synthetic `.env` sentinel, then verifies the resulting file set equals the six pre-existing public assets. All 13 tests and the build pass. This closes the stale-output gap without changing browser/CLI domain behavior; independent peer review/integration are still pending.
+
+## B06: executable boundaries, reconciliation portion
+
+Implemented an Acorn AST audit of all JavaScript runtime modules in src/ and bin/: explicit ownership, domain/platform boundaries, browser/CLI adapter separation, resolved literal imports/re-exports, and cycle detection. The same audit is used by its CLI and npm test; CI now installs development dependencies before testing. No production module was moved and the public core/CLI contract remains intact.
+
+Evidence: `npm run check:architecture` passes; `npm test` passes 19/19 (including six architecture checks with negative fixtures); `npm run build` passes; `npm pack --dry-run` still publishes nine runtime/documentation files, excluding the checker and development dependencies. Acorn is development-only. The checker is explicitly not a security sandbox or an exhaustive proof of purity.
+
+B06 is complete only for this repository's current runtime graph. Cross-repository adoption, independent peer review, integration and the remaining B02–B09 task pool are not complete. Managed worktree creation for the other repositories has not returned a usable result; last Git inventory still shows only their main checkouts. No duplicate creation request was issued.
