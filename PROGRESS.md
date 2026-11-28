@@ -44,3 +44,11 @@ B06 is complete only for this repository's current runtime graph. Cross-reposito
 - Linux CI for code head ee8deb2: test-build passed (19 tests and static build); deploy intentionally skipped on pull_request. Evidence: https://github.com/liuhuanxi-oss/yqspay-reconcile/actions/runs/46163087871
 
 The draft is not merged. CI is independent platform validation, not a substitute for independent peer review. The overall three-repository goal remains active and incomplete.
+
+## B07: mapping-field authority, reconciliation portion
+
+`src/core.js` now owns immutable field names, titles, requiredness and alias precedence. `guessMapping`, validation and both browser mapping rendering/reading consume that authority. The UI's parallel field-label map and hard-coded required-field list were deleted; CLI continues through its existing core API. Field identifiers, grouping, output/error contracts and alias precedence remain unchanged.
+
+Validation: 20 Node tests, architecture audit and build pass; browser acceptance on 127.0.0.1:4338 passes import, custom mapping, validation, CSV download, reset and 390px layout with no page errors or external requests. No external peer review is claimed.
+
+Worktree preparation: the retained parallel creation orchestration and a subsequent serial create request were explicitly terminated after no result, no registered QR worktree and no active Git creation process were observed. Git then created the same named QR linked checkout; attach_worktree returned attached. QR work is isolated at C:/Users/MLTZ/.codex/worktrees/qrcode-print-architecture/yqspay-qrcode-print on refactor/print-specification. Source main remains unchanged.

@@ -1,8 +1,7 @@
-import { parseCSV, guessMapping, reconcile, formatMoney, exportCSV, labels } from './core.js';
+import { parseCSV, guessMapping, reconcile, formatMoney, exportCSV, labels, mappingFields } from './core.js';
 const $ = id => document.getElementById(id);
 const sides = ['business', 'payment'];
 const state = { business: null, payment: null, result: null, page: 0, generation: 0, demoRequest: 0 };
-const fieldLabels = { id: '订单号 *', amount: '金额 *', channel: '渠道', store: '门店', type: '记录类型' };
 const message = (text, error = false) => { $('message').textContent = text; $('message').className = error ? 'error' : ''; };
 function invalidate() {
   state.result = null; state.page = 0;
@@ -20,18 +19,19 @@ function setTable(side, table, name) {
   state[side] = table;
   $(side + '-info').textContent = `${name} / ${table.records.length} 条记录`;
   const guessed = guessMapping(table.headers), container = $(side + '-mapping'); container.replaceChildren();
-  for (const [field, title] of Object.entries(fieldLabels)) {
+  for (const [field, spec] of Object.entries(mappingFields)) {
+    const title = spec.title + (spec.required ? ' *' : '');
     const label = document.createElement('label'); label.textContent = title;
     const select = document.createElement('select'); select.id = `${side}-${field}`;
     select.setAttribute('aria-label', `${side === 'business' ? '业务' : '支付'}${title}`);
-    const empty = document.createElement('option'); empty.value = ''; empty.textContent = ['id', 'amount'].includes(field) ? '请选择字段' : '不参与匹配'; select.append(empty);
+    const empty = document.createElement('option'); empty.value = ''; empty.textContent = spec.required ? '请选择字段' : '不参与匹配'; select.append(empty);
     for (const header of table.headers) { const option = document.createElement('option'); option.value = header; option.textContent = header; select.append(option); }
     select.value = guessed[field]; select.addEventListener('change', () => { invalidate(); message('匹配规则已修改，请重新核对。'); });
     label.append(select); container.append(label);
   }
   invalidate();
 }
-const readMapping = side => Object.fromEntries(Object.keys(fieldLabels).map(field => [field, $(`${side}-${field}`).value]));
+const readMapping = side => Object.fromEntries(Object.keys(mappingFields).map(field => [field, $(`${side}-${field}`).value]));
 const money = value => value === null ? '待核查' : formatMoney(value);
 function render() {
   const result = state.result;

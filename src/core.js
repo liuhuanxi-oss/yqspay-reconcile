@@ -51,22 +51,26 @@ export function formatMoney(cents) {
   return `${n < 0n ? '-' : ''}${abs / 100n}.${String(abs % 100n).padStart(2, '0')}`;
 }
 
+// Field identity, titles, requiredness and alias priority have one domain owner.
+export const mappingFields = Object.freeze(Object.fromEntries([
+  ['id', '订单号', true, ['order_id', '商户订单号', '订单号', '商户单号']],
+  ['amount', '金额', true, ['amount', '金额', '交易金额', '订单金额']],
+  ['channel', '渠道', false, ['channel', '渠道', '支付渠道']],
+  ['store', '门店', false, ['store', '门店', '门店编号']],
+  ['type', '记录类型', false, ['record_type', '记录类型']]
+].map(([name, title, required, aliases]) => [name, Object.freeze({ title, required, aliases: Object.freeze(aliases) })])));
+const requiredFields = Object.keys(mappingFields).filter(name => mappingFields[name].required);
+const optionalFields = Object.keys(mappingFields).filter(name => !mappingFields[name].required);
+
 export function guessMapping(headers) {
-  const pick = names => names.find(n => headers.includes(n)) || '';
-  return {
-    id: pick(['order_id', '商户订单号', '订单号', '商户单号']),
-    amount: pick(['amount', '金额', '交易金额', '订单金额']),
-    channel: pick(['channel', '渠道', '支付渠道']),
-    store: pick(['store', '门店', '门店编号']),
-    type: pick(['record_type', '记录类型'])
-  };
+  return Object.fromEntries(Object.entries(mappingFields).map(([name, spec]) => [name, spec.aliases.find(alias => headers.includes(alias)) || '']));
 }
 
 function normalize(table, mapping, side) {
-  for (const field of ['id', 'amount']) {
-    if (!mapping[field] || !table.headers.includes(mapping[field])) throw new Error(`${side}：请选择有效的${field === 'id' ? '订单号' : '金额'}字段。`);
+  for (const field of requiredFields) {
+    if (!mapping[field] || !table.headers.includes(mapping[field])) throw new Error(`${side}：请选择有效的${mappingFields[field].title}字段。`);
   }
-  for (const field of ['channel', 'store', 'type']) {
+  for (const field of optionalFields) {
     if (mapping[field] && !table.headers.includes(mapping[field])) throw new Error(`${side}：${field} 字段不存在。`);
   }
   if (!table.records.length) throw new Error(`${side}没有数据记录。`);
@@ -75,7 +79,7 @@ function normalize(table, mapping, side) {
     const id = get('id');
     if (!id) throw new Error(`${side}第 ${i + 2} 条记录订单号为空。`);
     const channel = get('channel'), store = get('store'), type = get('type');
-    for (const field of ['channel', 'store', 'type']) {
+    for (const field of optionalFields) {
       if (mapping[field] && !get(field)) throw new Error(`${side}第 ${i + 2} 条记录的匹配字段 ${field} 为空。`);
     }
     let amount;
@@ -88,7 +92,7 @@ function normalize(table, mapping, side) {
 export const labels = Object.freeze({ matched: '一致', business_only: '仅业务侧', payment_only: '仅支付侧', amount_mismatch: '金额差异', duplicate: '重复待核查' });
 
 export function reconcile(business, payment, mappings) {
-  for (const field of ['channel', 'store', 'type']) {
+  for (const field of optionalFields) {
     if (Boolean(mappings.business[field]) !== Boolean(mappings.payment[field])) throw new Error(`匹配字段 ${field} 必须在两侧同时设置，或同时留空。`);
   }
   const left = normalize(business, mappings.business, '业务侧');
