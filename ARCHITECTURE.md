@@ -34,3 +34,7 @@ scripts/serve.mjs -> scripts/site-config.mjs
 src/app.js -> src/core.js <- bin/reconcile.mjs
 
 Public contracts preserved: package exports ./src/core.js, CLI flags/output schema, example paths, root URL, port 4318 by default, MIME/security headers and source asset URLs. The site manifest governs exposure; it is not a second business model.
+
+## QR candidate after B02/B03
+
+In its isolated governance branch: app -> core / qr-image / render / document; qr-image -> core + qrcode/jsqr; document -> core + pdf-lib; render -> core + qr-image. Existing render named exports re-export the same canonical image/document functions for source-module compatibility. The poster-to-document edge is restricted to re-exports, not document-I/O imports. Domain owns print specification; app owns session and DOM lifecycle. Source main remains at the baseline until independent review/integration.

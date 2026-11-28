@@ -52,3 +52,13 @@ The draft is not merged. CI is independent platform validation, not a substitute
 Validation: 20 Node tests, architecture audit and build pass; browser acceptance on 127.0.0.1:4338 passes import, custom mapping, validation, CSV download, reset and 390px layout with no page errors or external requests. No external peer review is claimed.
 
 Worktree preparation: the retained parallel creation orchestration and a subsequent serial create request were explicitly terminated after no result, no registered QR worktree and no active Git creation process were observed. Git then created the same named QR linked checkout; attach_worktree returned attached. QR work is isolated at C:/Users/MLTZ/.codex/worktrees/qrcode-print-architecture/yqspay-qrcode-print on refactor/print-specification. Source main remains unchanged.
+
+## Cross-repository status update
+
+Reconciliation field-authority commit e2aca0e is included in draft PR #1; Linux test-build passed with 20 tests (https://github.com/liuhuanxi-oss/yqspay-reconcile/actions/runs/46164143305).
+
+QR B02/B03 are implemented in its attached isolated checkout on refactor/print-specification: 81a9647 and 5dc758c. Core tests 14/14, served/offline browser acceptance and exact pre/post A4 pixel checks pass; rendered PDF QR payloads match inputs. Draft PR: https://github.com/liuhuanxi-oss/yqspay-qrcode-print/pull/1 ; Linux checks pass at https://github.com/liuhuanxi-oss/yqspay-qrcode-print/actions/runs/46165220627 . Peer review/integration still pending.
+
+Split isolated worktree is attached at C:/Users/MLTZ/.codex/worktrees/split-calculator-architecture/yqspay-split-calculator, branch refactor/site-and-style, based on 8c1cd51. Its original 15 tests pass. No split implementation migration has been performed yet.
+
+Worktree preparation recovered by explicitly terminating non-returning orchestration, verifying Git/attachments/processes, creating the same-named linked checkout through approved Git operations, then using attach_worktree (both returned attached). No source main code was changed. This supersedes the earlier pending-creation snapshot.
