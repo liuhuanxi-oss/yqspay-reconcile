@@ -33,3 +33,14 @@ Implemented an Acorn AST audit of all JavaScript runtime modules in src/ and bin
 Evidence: `npm run check:architecture` passes; `npm test` passes 19/19 (including six architecture checks with negative fixtures); `npm run build` passes; `npm pack --dry-run` still publishes nine runtime/documentation files, excluding the checker and development dependencies. Acorn is development-only. The checker is explicitly not a security sandbox or an exhaustive proof of purity.
 
 B06 is complete only for this repository's current runtime graph. Cross-repository adoption, independent peer review, integration and the remaining B02–B09 task pool are not complete. Managed worktree creation for the other repositories has not returned a usable result; last Git inventory still shows only their main checkouts. No duplicate creation request was issued.
+
+## Reviewable delivery
+
+- `87b74dc`: architecture/state baseline, ADR and backlog.
+- `f75d582`: both asset-list consumers migrated to the one manifest.
+- `ab59b54`: stale distribution files removed, verified against an independent six-file contract.
+- `ee8deb2`: AST boundaries and negative fixtures, development dependency/CI installation integration.
+- Draft PR: https://github.com/liuhuanxi-oss/yqspay-reconcile/pull/1
+- Linux CI for code head ee8deb2: test-build passed (19 tests and static build); deploy intentionally skipped on pull_request. Evidence: https://github.com/liuhuanxi-oss/yqspay-reconcile/actions/runs/46163087871
+
+The draft is not merged. CI is independent platform validation, not a substitute for independent peer review. The overall three-repository goal remains active and incomplete.
