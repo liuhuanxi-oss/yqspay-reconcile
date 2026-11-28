@@ -1,6 +1,6 @@
 # Governance task pool
 
-- B01 [in progress, reconcile]: canonical publish manifest; migrate build and serve, test dependency closure/private-file exclusion, commit after review.
+- B01 [implemented and verified; peer review/integration pending, reconcile]: canonical publish manifest; migrate build and serve, test dependency closure/private-file exclusion, commit after review.
 - B02 [queued, QR]: central print specification, channel/text constraints and DPI; derive UI options from it; retain existing exports with real consumers.
 - B03 [queued, QR]: separate QR image processing from poster/document rendering after proving import/caller graph; remove old implementations and add layer/cycle guards.
 - B04 [queued, split]: audit copied stylesheet ownership and overlapping selectors; remove only unused styles with browser visual/functional baselines.

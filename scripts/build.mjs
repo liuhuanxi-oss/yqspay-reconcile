@@ -1,8 +1,9 @@
 import { mkdir, copyFile } from 'node:fs/promises';
-const files = ['index.html', 'src/app.js', 'src/core.js', 'src/style.css', 'examples/business.csv', 'examples/payment.csv'];
-for (const file of files) {
-  const destination = new URL('../dist/' + file, import.meta.url);
+import { assets } from './site-config.mjs';
+
+for (const pathname of Object.keys(assets)) {
+  const destination = new URL('../dist' + pathname, import.meta.url);
   await mkdir(new URL('./', destination), { recursive: true });
-  await copyFile(new URL('../' + file, import.meta.url), destination);
+  await copyFile(new URL('..' + pathname, import.meta.url), destination);
 }
 console.log('Static site built in dist/');

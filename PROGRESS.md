@@ -12,8 +12,12 @@ Goal remains active. Scope is all three existing repositories, not only the firs
 
 ## Current batch B01
 
-Unify reconciliation static asset authority across build and local serving; cover real build/HTTP behavior and exposure boundaries. Status: in progress. No production deployment is part of this batch.
+Unify reconciliation static asset authority across build and local serving; cover real build/HTTP behavior and exposure boundaries. Status: implementation and verification complete; independent peer review remains pending. No production deployment is part of this batch.
 
 ## Remaining acceptance
 
-B01 code migration, independent diff review, tests/build/browser acceptance and commit evidence are pending. QR and split migrations are still pending. Full-goal completion is not established.
+B01 migration is complete: build and serve now import scripts/site-config.mjs; the two old runtime lists and extension MIME map were removed. The default port, all six public URLs, bytes and headers remain covered by an independent contract baseline.
+
+Validation: npm test 13/13 passed (12 existing + real build/HTTP contract); npm run build passed; browser flow on 127.0.0.1:4338 passed demo, file imports, mapping, mismatch validation, CSV download, invalid CSV, result reset, encoding reset and 390px layout, with no page errors or external requests. A separate diff review traced both former lists to the one manifest; it is not represented as review by a second person/agent.
+
+Independent peer review and branch integration remain pending. QR and split migrations are still pending. Full-goal completion is not established. No main checkout or production deployment was modified.
