@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -16,8 +16,21 @@ const contract = {
 };
 
 test('build and HTTP server preserve public assets, dependency closure and private-file exclusion', async () => {
+  // Reproduce an incremental build after an old asset was removed from source.
+  await mkdir(new URL('../dist/removed-feature/', import.meta.url), { recursive: true });
+  await writeFile(new URL('../dist/removed-feature/stale.js', import.meta.url), 'obsolete');
+  await writeFile(new URL('../dist/.env', import.meta.url), 'synthetic build sentinel');
   const build = spawnSync(process.execPath, ['scripts/build.mjs'], { cwd: root, encoding: 'utf8', timeout: 30000 });
   assert.equal(build.status, 0, build.stderr);
+  const publishedFiles = [];
+  async function collect(directory, prefix = '') {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      if (entry.isDirectory()) await collect(new URL(entry.name + '/', directory), prefix + entry.name + '/');
+      else publishedFiles.push('/' + prefix + entry.name);
+    }
+  }
+  await collect(new URL('../dist/', import.meta.url));
+  assert.deepEqual(publishedFiles.sort(), Object.keys(contract).sort(), 'only the public contract may remain in dist');
   const child = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: root, env: { ...process.env, PORT: '0' }, stdio: ['ignore', 'pipe', 'pipe'] });
   let diagnostics = '';
   child.stderr.on('data', data => { diagnostics += data; });

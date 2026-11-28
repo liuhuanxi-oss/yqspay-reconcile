@@ -21,3 +21,7 @@ B01 migration is complete: build and serve now import scripts/site-config.mjs; t
 Validation: npm test 13/13 passed (12 existing + real build/HTTP contract); npm run build passed; browser flow on 127.0.0.1:4338 passed demo, file imports, mapping, mismatch validation, CSV download, invalid CSV, result reset, encoding reset and 390px layout, with no page errors or external requests. A separate diff review traced both former lists to the one manifest; it is not represented as review by a second person/agent.
 
 Independent peer review and branch integration remain pending. QR and split migrations are still pending. Full-goal completion is not established. No main checkout or production deployment was modified.
+
+## Follow-up review: build output closure
+
+Review found that incremental builds could retain files removed from the manifest. The build now verifies the resolved output is exactly the project `dist` directory before deleting that generated directory. A regression seeds an obsolete JS file and a synthetic `.env` sentinel, then verifies the resulting file set equals the six pre-existing public assets. All 13 tests and the build pass. This closes the stale-output gap without changing browser/CLI domain behavior; independent peer review/integration are still pending.
