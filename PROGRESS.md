@@ -66,3 +66,9 @@ Worktree preparation recovered by explicitly terminating non-returning orchestra
 ## B07: reconciliation async lifecycle
 
 Reproduced in actual Edge: start a delayed demo, import/reconcile real files, then fail the old demo. The old failure overwrote the current success message. Demo failure now uses the same identity check as demo success; all current errors still report normally. Seven deterministic state scenarios pass, including obsolete file success/failure, encoding reset, file/demo cancellation in both directions and active demo failure recovery. All 20 Node tests, build and the original functional browser acceptance pass. CI now runs both browser suites; its new head has not yet been validated remotely. No public schema or financial behavior changed. ADR 0004 records the retained cancellation scopes and rejected store/wrapper alternatives.
+
+## Current cross-repository evidence (supersedes older snapshots)
+
+Reconcile 36d8839 passed Linux CI 46260072271 with 20 tests and both browser suites. QR 8ad1ddd passed Linux CI 46260603356 with 15 tests, repeat-build/HTTP contracts and served/offline business/state suites. Split 64584b5 passed Linux CI 46260837676 with 26 tests, business/state checks and all 56 strict visual comparisons. All candidates remain draft/unmerged; production deployment was skipped. Three actual stale-completion bugs were reproduced and fixed, and QR stale-output publication was reproduced and fixed in independent commits.
+
+The current requirement/concern matrix is docs/governance-acceptance.md; the maintained task pool is docs/governance-backlog.md. Next independent work is actual packed-consumer execution and targeted readability review. Independent peer review, final acceptance and integration are still pending. The full goal remains active.

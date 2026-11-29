@@ -3,11 +3,17 @@
 - B01 [implemented and verified; peer review/integration pending, reconcile]: canonical publish manifest; migrate build and serve, test dependency closure/private-file exclusion, commit after review.
 - B02 [implemented/verified in QR draft PR #1; peer review/integration pending]: central print specification, channel/text constraints and DPI; derive UI options from it; retain existing exports with real consumers.
 - B03 [implemented/verified in QR draft PR #1; peer review/integration pending]: separate QR image processing from poster/document rendering after proving import/caller graph; remove old implementations and add layer/cycle guards.
-- B04 [queued, split]: audit copied stylesheet ownership and overlapping selectors; remove only unused styles with browser visual/functional baselines.
-- B05 [queued, split]: migrate duplicate asset authority using B01 evidence; do not create a cross-repository package without demonstrated benefit.
-- B06 [reconcile and QR runtime guards implemented/verified; split queued]: machine checks for pure domain modules, import boundaries/cycles, asset dependencies and preserved public contracts.
-- B07 [queued, all]: inspect form/async state ownership, invalidation and import/export lifecycle for derived-state duplication; preserve demo vs real separation.
-- B08 [queued, all]: review configuration, errors, logs, launchers, build/output reproducibility and browser CI gaps. Explicitly classify absent backend/auth/cache as not applicable.
-- B09 [queued, all]: requirement-by-requirement final audit; no claim of completion from passing a subset of tests.
+- B04 [implemented/verified in split draft PR #1; peer review/integration pending]: canonical active stylesheet; removed 34 foreign rules and seven shadowed declarations; 56 strict computed-style/geometry/pixel comparisons pass in Linux Chromium. Windows Edge screenshot stability remains unproven.
+- B05 [implemented/verified in split draft PR #1; peer review/integration pending]: canonical asset/MIME authority, migrated build/serve, stale-output exclusion and independent real HTTP/distribution checks.
+- B06 [implemented/verified in all three drafts; peer review/integration pending]: AST ownership, domain/platform and adapter/layer boundaries, resolved imports/re-exports and cycle guards, with negative fixtures.
+- B07 [implemented/verified in all three drafts; peer review/integration pending]: canonical reconcile mapping fields and split-rule metadata; explicit state owners and cancellation scopes; fixed three browser-reproduced obsolete-completion defects. Seven reconcile, five split and seven QR controlled state scenarios pass; QR demo vs real isolation retained.
+- B08 [implementation/source audit and automated checks complete for current boundaries; package execution acceptance pending]: all three builds exclude stale output; QR has exact repeat-build checks and one output/MIME authority. CI runs functional/state browser suites, QR served/offline editions and split strict style comparisons. Runtime backend/auth/cache categories are not applicable. See governance-acceptance.md for evidence and limits.
+- B09 [in progress]: requirement-by-requirement audit recorded in governance-acceptance.md. Independent peer review, final cross-repository acceptance and integration are not complete. Do not infer full-goal success from green CI.
+
+Remaining independent work:
+
+- B10 [next]: execute the actual packed reconcile/split CLI and public module from an isolated consumer directory without development dependencies; current npm pack dry-run verifies file boundaries but does not prove installed use.
+- B11 [queued]: review remaining dense domain/UI hot spots for meaningful readability/ownership improvements; avoid mechanical whole-repository formatting or extra forwarding layers.
+- Independent peer review of all three drafts is pending; automated source guards/CI are not peer review. No reviewer was requested or contacted.
 
 Pending decisions: monorepo consolidation, public API/CLI breaking changes and payment-platform behavior changes require product/contract review. These do not block independent safe cleanup.
