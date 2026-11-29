@@ -62,3 +62,7 @@ QR B02/B03 are implemented in its attached isolated checkout on refactor/print-s
 Split isolated worktree is attached at C:/Users/MLTZ/.codex/worktrees/split-calculator-architecture/yqspay-split-calculator, branch refactor/site-and-style, based on 8c1cd51. Its original 15 tests pass. No split implementation migration has been performed yet.
 
 Worktree preparation recovered by explicitly terminating non-returning orchestration, verifying Git/attachments/processes, creating the same-named linked checkout through approved Git operations, then using attach_worktree (both returned attached). No source main code was changed. This supersedes the earlier pending-creation snapshot.
+
+## B07: reconciliation async lifecycle
+
+Reproduced in actual Edge: start a delayed demo, import/reconcile real files, then fail the old demo. The old failure overwrote the current success message. Demo failure now uses the same identity check as demo success; all current errors still report normally. Seven deterministic state scenarios pass, including obsolete file success/failure, encoding reset, file/demo cancellation in both directions and active demo failure recovery. All 20 Node tests, build and the original functional browser acceptance pass. CI now runs both browser suites; its new head has not yet been validated remotely. No public schema or financial behavior changed. ADR 0004 records the retained cancellation scopes and rejected store/wrapper alternatives.

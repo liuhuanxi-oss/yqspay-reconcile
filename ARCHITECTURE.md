@@ -19,6 +19,8 @@ Reconciliation imports: app -> core, CLI -> core. Split imports: app -> core, CL
 - QR app owns uploaded slots and explicit real/demo preview mode, render version, upload requests and export lifecycle. render owns transient canvases/PDF instances. Browser refresh discards session data.
 - No database, authenticated API, account roles, shared remote cache, automatic retries or persistent browser storage were found in runtime source. These categories are currently not applicable, not missing subsystems to introduce.
 
+Async completion policy: browser input owners check request identity on both success and failure. Reconciliation uses per-side read counters, a shared encoding/dataset generation and a demo request counter for distinct cancellation scopes. An obsolete demo error can no longer replace a newer real result message. See ADR 0004 and scripts/browser-state.mjs for deterministic race coverage; no runtime state abstraction was added.
+
 ## Duplication / deviation inventory
 
 1. Reconcile and split each repeat static asset lists across build and serve, and MIME/port details are spread across scripts.

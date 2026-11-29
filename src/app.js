@@ -97,7 +97,9 @@ $('demo').addEventListener('click', async () => {
     const tables = await Promise.all(sides.map(async side => { const response = await fetch(`./examples/${side}.csv`); if (!response.ok) throw new Error('演示文件读取失败'); return parseCSV(await response.text()); }));
     if (generation !== state.generation || demoRequest !== state.demoRequest) return;
     sides.forEach((side, i) => { $(side + '-file').value = ''; setTable(side, tables[i], '虚构演示账单'); }); run();
-  } catch (error) { message(error.message, true); } finally { $('demo').disabled = false; }
+  } catch (error) {
+    if (generation === state.generation && demoRequest === state.demoRequest) message(error.message, true);
+  } finally { $('demo').disabled = false; }
 });
 $('run').addEventListener('click', run);
 $('filter').addEventListener('change', () => { state.page = 0; render(); });
