@@ -45,9 +45,11 @@ test('packed consumer imports and CLI run offline without development dependenci
     `;
     run(['--input-type=module', '-e', script], consumer);
     const installed = join(consumer, 'node_modules/yqspay-reconcile');
-    assert.match(run([join(installed, 'bin/reconcile.mjs'), '--help'], consumer), /--business/);
+    // npm exec invokes the installed command shim on Windows and POSIX; no internal script shortcut.
+    const command = args => run([npmCli, 'exec', '--offline', '--yes=false', '--', 'yqspay-reconcile', ...args], consumer);
+    assert.match(command(['--help']), /--business/);
     const output = join(consumer, 'report.csv');
-    const summary = JSON.parse(run([join(installed, 'bin/reconcile.mjs'), '--business', join(installed, 'examples/business.csv'), '--payment', join(installed, 'examples/payment.csv'), '--out', output], consumer));
+    const summary = JSON.parse(command(['--business', join(installed, 'examples/business.csv'), '--payment', join(installed, 'examples/payment.csv'), '--out', output]));
     assert.equal(summary.businessCount, 6); assert.equal(summary.paymentCount, 5);
     assert.match(await readFile(output, 'utf8'), /DEMO-002/);
   } finally { await rm(temp, { recursive: true, force: true }); }

@@ -84,3 +84,7 @@ The five-way nested status ternary was the main observed reconciliation classifi
 ## Status-label consumer migration
 
 Final caller inspection found filter option labels still duplicated core labels in HTML. The five domain status options now read the existing labels authority; only the browser's presentation order is explicit in app. The old status option markup is deleted, original default/order/titles are preserved, and browser acceptance checks both the independent public order/labels and completeness against the domain status set. All 21 Node tests, build, functional browser and controlled state suites pass locally. No additional metadata abstraction or public export was introduced. Classification commit cd896eb passed Linux CI 46261776966; this final consumer migration needs its own CI run.
+
+## Independent review remediation
+
+Authorized read-only independent review returned one reconcile verification gap: the consumer test bypassed the installed command shim. Both reconcile/split tests now execute actual installed commands via offline npm exec. Two other reviews found AST policy gaps; all three domain guards now reject image/file/canvas globals, and both CLI guards reject node:module loader factories that hide dependency edges. Negative fixtures were added. All 23 reconcile tests pass locally; no runtime/data contract changed in this batch. Initial review and remediation are recorded in docs/governance-review.md; independent follow-up and new CI remain pending.

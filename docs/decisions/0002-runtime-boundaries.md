@@ -11,3 +11,7 @@ Decision: keep the public `src/core.js` API and CLI flags intact. Declare `core.
 Deletion test: removing this checker would discard the automated boundary/cycle guard. Adding wrapper directories would not encapsulate additional business complexity, so no production modules are moved in this batch.
 
 Limits: this is an architecture lint for statically visible imports and reserved identifiers, not an exhaustive proof of purity or a security sandbox. Tests include negative fixtures, comments/data-property false-positive checks, browser/CLI separation and actual project scanning. Public-asset closure remains independently verified by real HTTP/build tests.
+
+## Independent review follow-up
+
+Runtime CLI dependencies must use literal ES module imports. node:module loader factories are prohibited: otherwise createRequire could hide cross-adapter or cyclic edges from the source graph. Browser image/file/canvas globals are explicitly reserved in the domain policy. Negative fixtures cover both findings; this remains an enforceable development boundary, not a security sandbox.
