@@ -7,12 +7,12 @@
 - B05 [implemented/verified in split draft PR #1; peer review/integration pending]: canonical asset/MIME authority, migrated build/serve, stale-output exclusion and independent real HTTP/distribution checks.
 - B06 [implemented/verified in all three drafts; peer review/integration pending]: AST ownership, domain/platform and adapter/layer boundaries, resolved imports/re-exports and cycle guards, with negative fixtures.
 - B07 [implemented/verified in all three drafts; peer review/integration pending]: canonical reconcile mapping fields and split-rule metadata; explicit state owners and cancellation scopes; fixed three browser-reproduced obsolete-completion defects. Seven reconcile, five split and seven QR controlled state scenarios pass; QR demo vs real isolation retained.
-- B08 [implementation/source audit and automated checks complete for current boundaries; package execution acceptance pending]: all three builds exclude stale output; QR has exact repeat-build checks and one output/MIME authority. CI runs functional/state browser suites, QR served/offline editions and split strict style comparisons. Runtime backend/auth/cache categories are not applicable. See governance-acceptance.md for evidence and limits.
+- B08 [implementation/source audit and automated checks complete for current boundaries; peer review/integration pending]: all three builds exclude stale output; QR has exact repeat-build checks and one output/MIME authority. CI runs functional/state browser suites, QR served/offline editions and split strict style comparisons. Runtime backend/auth/cache categories are not applicable. Actual packed-consumer tests pass locally in reconcile/split; see B10 and governance-acceptance.md.
 - B09 [in progress]: requirement-by-requirement audit recorded in governance-acceptance.md. Independent peer review, final cross-repository acceptance and integration are not complete. Do not infer full-goal success from green CI.
 
 Remaining independent work:
 
-- B10 [next]: execute the actual packed reconcile/split CLI and public module from an isolated consumer directory without development dependencies; current npm pack dry-run verifies file boundaries but does not prove installed use.
+- B10 [implemented/locally verified; new CI heads pending]: actual packed reconcile/split archives install offline in isolated consumer directories with development dependencies omitted. Tests assert exact package contents, installed command shims, public module results and installed CLI examples. Reconcile 21 tests and split 27 tests pass. No npm publication occurred.
 - B11 [queued]: review remaining dense domain/UI hot spots for meaningful readability/ownership improvements; avoid mechanical whole-repository formatting or extra forwarding layers.
 - Independent peer review of all three drafts is pending; automated source guards/CI are not peer review. No reviewer was requested or contacted.
 
