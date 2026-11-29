@@ -88,3 +88,11 @@ Final caller inspection found filter option labels still duplicated core labels 
 ## Independent review remediation
 
 Authorized read-only independent review returned one reconcile verification gap: the consumer test bypassed the installed command shim. Both reconcile/split tests now execute actual installed commands via offline npm exec. Two other reviews found AST policy gaps; all three domain guards now reject image/file/canvas globals, and both CLI guards reject node:module loader factories that hide dependency edges. Negative fixtures were added. All 23 reconcile tests pass locally; no runtime/data contract changed in this batch. Initial review and remediation are recorded in docs/governance-review.md; independent follow-up and new CI remain pending.
+
+## Final cross-repository acceptance
+
+All B01-B11 high-value tasks in the maintained pool are now implemented and verified in isolated committed worktrees. Three authorized independent read-only reviewers found five actionable validation/lifecycle issues; every finding was repaired and independently confirmed closed. Full original-scope acceptance is documented in docs/governance-acceptance.md; review scopes and counterexamples are in docs/governance-review.md. No further warranted safe implementation task remains in the current pool.
+
+Final reviewed code heads and successful Linux CI: reconcile b5135d8 / 46263094325 (23 tests), QR 3773e4e / 46263152997 (17), split 7eef6e1 / 46263114612 (30). Total 70 Node tests pass locally and remotely. Browser acceptance includes seven reconcile/five split/nine QR controlled state scenarios, served and standalone QR editions, real installed CLI commands and all 56 strict Linux style comparisons. Windows Edge functional/state checks pass; its strict screenshot capture stability remains unproven and is not reported as a visual pass.
+
+Original main checkouts remain clean at 3115801, c69a2a9 and 8c1cd51. Draft PRs remain unmerged. The user explicitly authorized read-only independent review and excluded merging/publication; the deliverable is the verified isolated code and draft PRs. No production deployment, npm publication or user-data migration occurred. Later documentation-only CI is separate from the code-head evidence above.

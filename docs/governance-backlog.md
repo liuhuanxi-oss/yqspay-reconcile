@@ -1,19 +1,17 @@
 # Governance task pool
 
-- B01 [implemented and verified; peer review/integration pending, reconcile]: canonical publish manifest; migrate build and serve, test dependency closure/private-file exclusion, commit after review.
-- B02 [implemented/verified in QR draft PR #1; peer review/integration pending]: central print specification, channel/text constraints and DPI; derive UI options from it; retain existing exports with real consumers.
-- B03 [implemented/verified in QR draft PR #1; peer review/integration pending]: separate QR image processing from poster/document rendering after proving import/caller graph; remove old implementations and add layer/cycle guards.
-- B04 [implemented/verified in split draft PR #1; peer review/integration pending]: canonical active stylesheet; removed 34 foreign rules and seven shadowed declarations; 56 strict computed-style/geometry/pixel comparisons pass in Linux Chromium. Windows Edge screenshot stability remains unproven.
-- B05 [implemented/verified in split draft PR #1; peer review/integration pending]: canonical asset/MIME authority, migrated build/serve, stale-output exclusion and independent real HTTP/distribution checks.
-- B06 [implemented/verified in all three drafts; peer review/integration pending]: AST ownership, domain/platform and adapter/layer boundaries, resolved imports/re-exports and cycle guards, with negative fixtures.
-- B07 [implemented/verified in all three drafts; peer review/integration pending]: canonical reconcile mapping fields and split-rule metadata; explicit state owners and cancellation scopes; fixed three browser-reproduced obsolete-completion defects. Seven reconcile, five split and seven QR controlled state scenarios pass; QR demo vs real isolation retained.
-- B08 [implementation/source audit and automated checks complete for current boundaries; peer review/integration pending]: all three builds exclude stale output; QR has exact repeat-build checks and one output/MIME authority. CI runs functional/state browser suites, QR served/offline editions and split strict style comparisons. Runtime backend/auth/cache categories are not applicable. Actual packed-consumer tests pass locally in reconcile/split; see B10 and governance-acceptance.md.
-- B09 [in progress]: requirement-by-requirement audit recorded in governance-acceptance.md. Independent peer review, final cross-repository acceptance and integration are not complete. Do not infer full-goal success from green CI.
+Current scope is closed as independently reviewed, verified, isolated code and draft PRs. User explicitly excluded merging/publication. See governance-acceptance.md for the original requirement matrix and authoritative evidence, and governance-review.md for independent findings and closure.
 
-Remaining independent work:
+- B01 [closed, reconcile]: one public asset/MIME/default-port authority, build/serve migrated, stale output/private-file exclusion and independent HTTP contracts.
+- B02 [closed, QR]: one immutable print specification for paper/theme/layout/text/DPI, UI/render callers migrated; nested paper/theme records frozen and derived geometry stays caller-owned.
+- B03 [closed, QR]: cohesive image/poster/document implementations, direct app callers, identity-preserving public compatibility exports; old bodies deleted.
+- B04 [closed, split]: one active stylesheet; removed 34 foreign rules and seven shadowed declarations; 56 strict Linux comparisons pass. Per-selector/context AST checks include overlapping/reordered lists. Windows Edge capture stability remains a documented verification limit.
+- B05 [closed, split]: build/serve migrated to one asset/MIME/default-port authority; complete public output/HTTP/private-file baselines.
+- B06 [closed, all]: explicit runtime ownership, dependency directions and cycle guards. Independent-review image/file/canvas and CommonJS loader-factory counterexamples have negative fixtures.
+- B07 [closed, all]: canonical mapping/status and split-rule metadata; owned forms/uploads/results; seven reconcile, five split and nine QR deterministic state scenarios; real/demo isolation retained and unrelated upload failures cannot replace current preview status.
+- B08 [closed, all]: source audit of configuration/errors/logs/storage/auth/cache; clean builds and actual HTTP contracts; QR repeat-build byte equality and offline artifact; functional/state browser CI in all repositories. Backend/account/cache are not applicable to the observed local tools.
+- B09 [closed, all]: full requirement/concern acceptance ledger; three independent read-only reviews, all five findings remediated and confirmed closed by their reviewers; final code heads pass Linux CI. No unaddressed review finding remains.
+- B10 [closed, reconcile/split]: actual archives install offline without development dependencies; exact package contents, public API and real installed command execution via npm exec pass in Windows/Linux. No hard-coded bin-script shortcut remains.
+- B11 [closed, all]: targeted hotspot review; explicit reconciliation status priority and meaningful record names; deep algorithms retained; no framework/store/wrapper layers or blanket formatting churn.
 
-- B10 [implemented/locally verified; new CI heads pending]: actual packed reconcile/split archives install offline in isolated consumer directories with development dependencies omitted. Tests assert exact package contents, installed command shims, public module results and installed CLI examples. Reconcile 21 tests and split 27 tests pass. No npm publication occurred.
-- B11 [queued]: review remaining dense domain/UI hot spots for meaningful readability/ownership improvements; avoid mechanical whole-repository formatting or extra forwarding layers.
-- Independent peer review of all three drafts is pending; automated source guards/CI are not peer review. No reviewer was requested or contacted.
-
-Pending decisions: monorepo consolidation, public API/CLI breaking changes and payment-platform behavior changes require product/contract review. These do not block independent safe cleanup.
+The current high-value safe governance pool is exhausted. This does not claim that future feature work cannot reveal new issues. Monorepo consolidation, breaking API/CLI changes, changes to payment-platform behavior and any release/merge remain separate product/authorization decisions, not required cleanup left unfinished here.

@@ -21,3 +21,11 @@ No reviewer identified a new funds-calculation, result-schema, QR-payload or exp
 5. Preview status: a current upload retains its specific error on its own slot, but can replace the shared preview status only in real mode when that slot is needed by the current layout. Deterministic real-upload-to-demo and pending-second-upload-to-single-layout failures reproduced the old defect and pass after the repair.
 
 Local results after remediation: reconcile 23 Node tests; split 30; QR 17 plus served business/state acceptance and nine controlled state scenarios. The QR offline state recheck and independent follow-ups are in progress. New source/test heads need full Linux CI before final acceptance. No merge/publication is authorized.
+
+## Follow-up closure and final evidence
+
+The same three independent reviewers inspected the repairs and reported no new concrete issue. Reconcile's reviewer confirmed the real npm-exec command path closes its P2 and independently passed 8 architecture tests. QR's reviewer confirmed both guard and preview-message findings are closed, passing 8 architecture tests and syntax checks. Split's reviewer confirmed the selector-list and loader findings are closed, and independently passed 12 nonwriting tests including additional default/re-export/dynamic loader counterexamples. Reviewers did not rerun full mutating package/browser builds; those are verified separately below.
+
+Final code CI passed: reconcile b5135d8 / run 46263094325 (23 Node tests plus business/state browser); QR 3773e4e / run 46263152997 (17 Node tests plus served/offline business and nine-state-scenario checks); split 7eef6e1 / run 46263114612 (30 Node tests, business/state and all 56 strict style comparisons). All 70 Node tests also passed locally on Windows. The QR offline state recheck passed locally. All five initial findings are closed with no remaining actionable finding reported. Review agents were closed after their follow-up reports.
+
+No merge, npm publication, external review request/comment or production deployment occurred. These reports are independent read-only sub-agent review, not human GitHub approval.
