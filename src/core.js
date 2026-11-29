@@ -102,19 +102,31 @@ export function reconcile(business, payment, mappings) {
     for (const record of records) { if (!map.has(record.key)) map.set(record.key, []); map.get(record.key).push(record); }
     return map;
   };
-  const lm = group(left), rm = group(right);
+  const businessGroups = group(left), paymentGroups = group(right);
   const summary = Object.fromEntries(Object.keys(labels).map(k => [k, 0]));
   const rows = [];
-  for (const key of new Set([...lm.keys(), ...rm.keys()])) {
-    const a = lm.get(key) || [], b = rm.get(key) || [];
-    const first = a[0] || b[0];
-    const status = a.length > 1 || b.length > 1 ? 'duplicate' : !a.length ? 'payment_only' : !b.length ? 'business_only' : a[0].amount === b[0].amount ? 'matched' : 'amount_mismatch';
-    const businessAmount = a.length === 1 ? a[0].amount : null;
-    const paymentAmount = b.length === 1 ? b[0].amount : null;
+  for (const key of new Set([...businessGroups.keys(), ...paymentGroups.keys()])) {
+    const businessRecords = businessGroups.get(key) || [];
+    const paymentRecords = paymentGroups.get(key) || [];
+    const first = businessRecords[0] || paymentRecords[0];
+    // Ambiguous groups take precedence over missing-side and amount comparisons.
+    let status;
+    if (businessRecords.length > 1 || paymentRecords.length > 1) status = 'duplicate';
+    else if (!businessRecords.length) status = 'payment_only';
+    else if (!paymentRecords.length) status = 'business_only';
+    else if (businessRecords[0].amount === paymentRecords[0].amount) status = 'matched';
+    else status = 'amount_mismatch';
+    const businessAmount = businessRecords.length === 1 ? businessRecords[0].amount : null;
+    const paymentAmount = paymentRecords.length === 1 ? paymentRecords[0].amount : null;
     // Duplicate groups have no reliable difference; never silently sum or pair them.
     const difference = status === 'duplicate' ? null : (businessAmount ?? 0) - (paymentAmount ?? 0);
     if (difference !== null && !Number.isSafeInteger(difference)) throw new Error('差额超出安全整数范围。');
-    rows.push({ id: first.id, channel: first.channel, store: first.store, type: first.type, status, businessAmount, paymentAmount, difference, businessRows: a.map(x => x.row), paymentRows: b.map(x => x.row) });
+    rows.push({
+      id: first.id, channel: first.channel, store: first.store, type: first.type,
+      status, businessAmount, paymentAmount, difference,
+      businessRows: businessRecords.map(record => record.row),
+      paymentRows: paymentRecords.map(record => record.row)
+    });
     summary[status]++;
   }
   return { version: '0.1.0', summary, businessCount: left.length, paymentCount: right.length, rows };
