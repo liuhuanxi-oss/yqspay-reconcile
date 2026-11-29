@@ -80,3 +80,7 @@ New test/package.test.js packs the actual nine-file archive, installs it offline
 ## B11: reconciliation classification readability
 
 The five-way nested status ternary was the main observed reconciliation classification hotspot. It now states duplicate/missing-side/equal-amount precedence as explicit branches, uses business/payment group names and expands result-row construction. No extra abstraction or module was introduced and no matching, refund, duplicate or difference semantics changed. All 21 Node tests (including 50,000 records and isolated packed consumers), build and both business/state browser suites pass locally. This batch's Linux CI is pending. The actual packed-consumer batch 7759461 already passed Linux CI 46261378829; split b12345e passed Linux CI 46261392524 with 27 tests and all browser/strict-style gates.
+
+## Status-label consumer migration
+
+Final caller inspection found filter option labels still duplicated core labels in HTML. The five domain status options now read the existing labels authority; only the browser's presentation order is explicit in app. The old status option markup is deleted, original default/order/titles are preserved, and browser acceptance checks both the independent public order/labels and completeness against the domain status set. All 21 Node tests, build, functional browser and controlled state suites pass locally. No additional metadata abstraction or public export was introduced. Classification commit cd896eb passed Linux CI 46261776966; this final consumer migration needs its own CI run.

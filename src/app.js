@@ -1,5 +1,10 @@
 import { parseCSV, guessMapping, reconcile, formatMoney, exportCSV, labels, mappingFields } from './core.js';
 const $ = id => document.getElementById(id);
+// The UI owns filter order; core owns status identity and display labels.
+for (const status of ['amount_mismatch', 'duplicate', 'business_only', 'payment_only', 'matched']) {
+  const option = document.createElement('option');
+  option.value = status; option.textContent = labels[status]; $('filter').append(option);
+}
 const sides = ['business', 'payment'];
 const state = { business: null, payment: null, result: null, page: 0, generation: 0, demoRequest: 0 };
 const message = (text, error = false) => { $('message').textContent = text; $('message').className = error ? 'error' : ''; };

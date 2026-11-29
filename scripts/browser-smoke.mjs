@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { labels } from '../src/core.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const artifacts = resolve(root, 'artifacts'); await mkdir(artifacts, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'msedge', headless: true });
@@ -14,6 +15,9 @@ try {
   const origin = new URL(base).origin;
   page.on('request', request => { if (new URL(request.url()).origin !== origin) unexpectedRequests.push(request.url()); });
   await page.goto(base);
+  const statusOptions = await page.locator('#filter option').evaluateAll(options => options.slice(2).map(option => [option.value, option.textContent]));
+  assert.deepEqual(statusOptions, [['amount_mismatch', '金额差异'], ['duplicate', '重复待核查'], ['business_only', '仅业务侧'], ['payment_only', '仅支付侧'], ['matched', '一致']]);
+  assert.deepEqual(statusOptions.map(([id]) => id).sort(), Object.keys(labels).sort(), 'every domain status needs a filter');
   await page.getByRole('button', { name: '用演示账单体验' }).click();
   await page.getByRole('status').filter({ hasText: '核对完成：4 组需要核查' }).waitFor();
   assert.equal(await page.locator('#rows tr').count(), 4);
