@@ -23,7 +23,9 @@
     "test": "node --test",
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "test:browser": "node scripts/browser-smoke.mjs"
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "test:state": "node scripts/browser-state.mjs",
+    "check:architecture": "node scripts/check-architecture.mjs"
   },
   "keywords": [
     "有钱收",
@@ -39,6 +41,7 @@
     "url": "https://github.com/liuhuanxi-oss/yqspay-reconcile.git"
   },
   "devDependencies": {
+    "acorn": "8.19.0",
     "playwright": "1.65.1"
   }
 }

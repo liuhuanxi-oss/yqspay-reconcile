@@ -1,0 +1,7 @@
+# ADR 0004: Async completion belongs to the current input generation
+
+The browser owns loaded tables and disposable reconciliation results. Core remains stateless. Per-side request counters distinguish successive reads of the same input; the shared generation cancels both reads when encoding or the complete demo dataset changes; demoRequest cancels a pending demo when a real file is selected. These have different cancellation scopes and are retained rather than replaced by one global counter that would incorrectly cancel independent business/payment reads.
+
+Every demo completion, including failure, must satisfy the same generation and request identity. Previously only successful demo completion checked identity: a delayed demo failure could replace a real reconciliation's success message after the user selected and reconciled their own files. The obsolete failure is now discarded. Active demo failures remain visible and permit retry. No error is swallowed for a current request.
+
+Keep this policy in the existing browser owner. Extracting a general state store or request wrapper for these few local reads would add another authority without encapsulating business complexity. Deterministic browser tests release actual File/fetch promise boundaries explicitly, covering old read success/failure, encoding reset, file-to-demo replacement, demo-to-real replacement and current error recovery. No production test hooks, sleeps or remote service are required. CI now runs both business and async-state browser checks in Linux Chromium.

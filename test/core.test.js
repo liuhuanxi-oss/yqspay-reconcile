@@ -1,9 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { parseCSV, toCents, formatMoney, guessMapping, reconcile, exportCSV } from '../src/core.js';
+import { parseCSV, toCents, formatMoney, guessMapping, reconcile, exportCSV, mappingFields } from '../src/core.js';
 const table = text => parseCSV(text);
 const compare = (a, b) => reconcile(a, b, { business: guessMapping(a.headers), payment: guessMapping(b.headers) });
+
+test('field contract preserves identifiers, alias priority and required fields for UI and CLI', () => {
+  assert.deepEqual(Object.keys(mappingFields), ['id', 'amount', 'channel', 'store', 'type']);
+  assert.deepEqual(Object.entries(mappingFields).filter(([, spec]) => spec.required).map(([name]) => name), ['id', 'amount']);
+  assert.deepEqual(guessMapping(['订单号', '商户订单号', 'order_id', '订单金额', '金额', 'amount', '支付渠道', '门店编号', '记录类型']), {
+    id: 'order_id', amount: 'amount', channel: '支付渠道', store: '门店编号', type: '记录类型'
+  });
+  assert.deepEqual(guessMapping([]), { id: '', amount: '', channel: '', store: '', type: '' });
+  assert.throws(() => { mappingFields.id.required = false; }, TypeError);
+  assert.throws(() => { mappingFields.id.aliases.push('unreviewed'); }, TypeError);
+});
 
 test('demo covers match, missing records, amount mismatch and duplicates without silently pairing', async () => {
   const a = table(await readFile(new URL('../examples/business.csv', import.meta.url), 'utf8'));

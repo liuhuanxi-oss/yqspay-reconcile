@@ -84,9 +84,13 @@ console.log(result.rows[0].difference); // 100，单位：分
 ## 开发与部署
 
 ```sh
+npm ci
 npm test
 npm run build
+npm run check:architecture
 ```
+
+开发测试依赖仅用于验收，不进入业务运行时。架构检查覆盖领域、浏览器和 CLI 模块的职责声明、依赖方向、静态导入及循环依赖；新增运行时模块须在检查器中声明职责。
 
 `dist/` 为静态站点，可部署到 GitHub Pages 或任意静态服务器。仓库工作流先测试、再构建部署；需在 GitHub Settings → Pages 选择 GitHub Actions。没有后端、密钥、数据库或账单上传接口。
 

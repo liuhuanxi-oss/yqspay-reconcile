@@ -23,7 +23,7 @@
       <section class="report" aria-label="对账结果"><div class="report-heading"><div><h2>核对结果</h2><p id="report-info" class="hint">导入两份账单，或先体验演示数据。</p></div><button id="export" class="secondary" disabled>导出差异 CSV</button></div>
         <p id="message" role="status" aria-live="polite"></p>
         <div id="stats" class="stats"></div>
-        <div class="toolbar"><label>查看结果<select id="filter" disabled><option value="differences">仅差异</option><option value="all">全部记录</option><option value="amount_mismatch">金额差异</option><option value="duplicate">重复待核查</option><option value="business_only">仅业务侧</option><option value="payment_only">仅支付侧</option><option value="matched">一致</option></select></label><p>差额 = 业务金额 − 支付金额</p></div>
+        <div class="toolbar"><label>查看结果<select id="filter" disabled><option value="differences">仅差异</option><option value="all">全部记录</option></select></label><p>差额 = 业务金额 − 支付金额</p></div>
         <div class="table-wrap"><table><caption class="sr-only">业务订单与支付账单匹配明细</caption><thead><tr><th>订单 / 匹配维度</th><th>核对结果</th><th class="number">业务金额</th><th class="number">支付金额</th><th class="number">差额（元）</th><th>记录序号</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">两份账单，一张清楚的差异表。<small>支持字段映射、组合键匹配、重复记录识别与报告导出。</small></td></tr></tbody></table></div>
         <div class="pagination"><button id="previous" class="secondary" disabled>上一页</button><span id="page-info">每页 50 条</span><button id="next" class="secondary" disabled>下一页</button></div>
         <p class="report-note">重复记录整组标记为待核查，不自动合并或抵消。记录序号从表头后的第 2 条开始，带换行的字段仍计为一条记录。</p>
